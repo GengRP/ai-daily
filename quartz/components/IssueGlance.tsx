@@ -50,7 +50,7 @@ const ENTITIES: [RegExp, string][] = [
   [/Spotify/, "Spotify"], [/Hermes/, "Hermes"], [/腾讯|テンセント|Tencent/, "Tencent"],
   [/三星|サムスン|Samsung/, "Samsung"], [/Agile Robots/, "Agile Robots"], [/\bAIE\b/, "AIE"], [/Edge0/, "Edge0"],
   [/llama\.cpp/, "llama.cpp"], [/Cursor/, "Cursor"], [/\bFAA\b/, "FAA"], [/Sierra/, "Sierra"],
-  [/阿里|アリババ|Alibaba/, "Alibaba"], [/特斯拉|テスラ|Tesla/, "Tesla"], [/朝鲜|北朝鮮|North Korea/, "North Korea"],
+  [/阿里|アリババ|Alibaba|Qwen|通义/, "Alibaba"], [/特斯拉|テスラ|Tesla/, "Tesla"], [/朝鲜|北朝鮮|North Korea/, "North Korea"],
   [/Lovable/, "Lovable"], [/tiny-voca/, "tiny-voca"], [/Waymo/, "Waymo"], [/Java4Shell|Java の深刻|Java 高危|critical Java/, "Java4Shell"], [/哈佛|ハーバード|Harvard/, "Harvard"], [/\bAlpha\b/, "Alpha School"], [/Hacker News/, "Hacker News"], [/公司 Foundation|の Foundation|maker Foundation|Foundation Robotics/, "Foundation"], [/Genesis AI/, "Genesis AI"],
   [/Chrome/, "Chrome"], [/3 家银行|3銀行|more US banks/, "US banks"], [/薯片|ポテトチップス|bag of chips/, "Omnilert"],
   [/Thinking Machines/, "Thinking Machines"], [/METR/, "METR"], [/Kyutai/, "Kyutai"], [/特朗普|トランプ|Trump/, "US-China"],
@@ -60,6 +60,7 @@ const ENTITIES: [RegExp, string][] = [
   [/瑞士|スイス|Switzerland/, "Switzerland"], [/MiniMax|Talkie/, "MiniMax"], [/SAP/, "SAP"], [/Neuralink/, "Neuralink"], [/Entangle/, "Entangle"],
   [/欧洲央行|欧州中央銀行|ECB/, "ECB"], [/Nielsen/, "Nielsen"], [/Kokotajlo|Dwarkesh/, "Dwarkesh"], [/英国|英国下院|UK Commons/, "UK"],
   [/高德纳|クヌース|Knuth/, "Knuth"], [/Lute/, "Lute"], [/肯尼亚|ケニア|Kenya/, "Kenya"],
+  [/Stripe/, "Stripe"],
   [/俄亥俄|オハイオ|Ohio/, "Ohio"], [/纽约时报|ニューヨーク・タイムズ|New York Times/, "NYT"], [/英飞凌|Infineon/, "Infineon"],
   [/Grok/, "xAI"], [/新人岗位|新人の採用|entry-level hiring/, "RAISE US"], [/自变量|X Square/, "X Square"], [/韩国|韓国|South Korea/, "Korea"],
 ]
