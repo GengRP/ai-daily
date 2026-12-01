@@ -55,7 +55,7 @@ const ENTITIES: [RegExp, string][] = [
   [/Chrome/, "Chrome"], [/3 家银行|3銀行|more US banks/, "US banks"], [/薯片|ポテトチップス|bag of chips/, "Omnilert"],
   [/Thinking Machines/, "Thinking Machines"], [/METR/, "METR"], [/Kyutai/, "Kyutai"], [/特朗普|トランプ|Trump/, "US-China"],
   [/诱饵|おとり|bait/, "Dragos"], [/药厂|製薬|drugmakers/, "Pharma"], [/Leumi|レウミ/, "Leumi"], [/西门子|シーメンス|Siemens/, "Siemens"],
-  [/OpenRouter/, "OpenRouter"], [/CAA/, "CAA"], [/Muru/, "Muru"], [/数据中心用电|データセンターの電力|data center power/, "Data centers"],
+  [/Docker/, "Docker"], [/TerraFirma/, "TerraFirma"], [/OpenRouter/, "OpenRouter"], [/CAA/, "CAA"], [/Muru/, "Muru"], [/数据中心用电|データセンターの電力|data center power/, "Data centers"],
   [/Tidal/, "Tidal"], [/PrismML|Bonsai/, "PrismML"], [/GlanceNav/, "UCF"],
   [/瑞士|スイス|Switzerland/, "Switzerland"], [/MiniMax|Talkie/, "MiniMax"], [/SAP/, "SAP"], [/Neuralink/, "Neuralink"], [/Entangle/, "Entangle"],
   [/欧洲央行|欧州中央銀行|ECB/, "ECB"], [/Nielsen/, "Nielsen"], [/Kokotajlo|Dwarkesh/, "Dwarkesh"], [/英国|英国下院|UK Commons/, "UK"],
