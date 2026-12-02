@@ -40,6 +40,7 @@ const classify = (t: string): Cat => RULES.find(([, re]) => re.test(t))?.[0] ?? 
 
 // 主角：常见公司/机构，找不到就用来源网站
 const ENTITIES: [RegExp, string][] = [
+  [/Salesforce/, "Salesforce"], [/\bNSA\b/, "NSA"], [/Motional/, "Motional"],
   [/Anthropic/, "Anthropic"], [/\bIBM\b/, "IBM"], [/OpenAI/, "OpenAI"], [/DeepMind/, "DeepMind"],
   [/谷歌|Google|Gemini/, "Google"], [/\bMeta\b/, "Meta"], [/微软|Microsoft/, "Microsoft"],
   [/英伟达|NVIDIA|Nvidia/, "NVIDIA"], [/苹果|Apple/, "Apple"], [/亚马逊|Amazon/, "Amazon"],
