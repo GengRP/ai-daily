@@ -40,6 +40,7 @@ const classify = (t: string): Cat => RULES.find(([, re]) => re.test(t))?.[0] ?? 
 
 // 主角：常见公司/机构，找不到就用来源网站
 const ENTITIES: [RegExp, string][] = [
+  [/Cognition/, "Cognition"], [/高盛|Goldman/, "Goldman Sachs"], [/Black Forest|Flux/, "Black Forest Labs"], [/兵器工业|兵器工業|Norinco/, "Norinco"],
   [/Salesforce/, "Salesforce"], [/\bNSA\b/, "NSA"], [/Motional/, "Motional"],
   [/Anthropic/, "Anthropic"], [/\bIBM\b/, "IBM"], [/OpenAI/, "OpenAI"], [/DeepMind/, "DeepMind"],
   [/谷歌|Google|Gemini/, "Google"], [/\bMeta\b/, "Meta"], [/微软|Microsoft/, "Microsoft"],
@@ -79,6 +80,7 @@ const LOCAL: Record<string, Partial<Record<Lang, string>>> = {
   "Data centers": { cn: "数据中心", jp: "データセンター" },
   "X Square": { cn: "自变量" }, Korea: { cn: "韩国", jp: "韓国" },
   Switzerland: { cn: "瑞士", jp: "スイス" },
+  "Goldman Sachs": { cn: "高盛" }, Norinco: { cn: "兵器工业集团", jp: "中国兵器工業" },
 }
 // 一条标题里的主角（挂历页也用）
 export const entitiesOf = (t: string, lang: Lang): string[] => {
