@@ -40,6 +40,7 @@ const classify = (t: string): Cat => RULES.find(([, re]) => re.test(t))?.[0] ?? 
 
 // 主角：常见公司/机构，找不到就用来源网站
 const ENTITIES: [RegExp, string][] = [
+  [/台积电|TSMC/, "TSMC"], [/\b1X\b/, "1X"],
   [/Cognition/, "Cognition"], [/高盛|Goldman/, "Goldman Sachs"], [/Black Forest|Flux/, "Black Forest Labs"], [/兵器工业|兵器工業|Norinco/, "Norinco"],
   [/Salesforce/, "Salesforce"], [/\bNSA\b/, "NSA"], [/Motional/, "Motional"],
   [/Anthropic/, "Anthropic"], [/\bIBM\b/, "IBM"], [/OpenAI/, "OpenAI"], [/DeepMind/, "DeepMind"],
@@ -69,7 +70,7 @@ const ENTITIES: [RegExp, string][] = [
 // 机构名按语言显示
 const LOCAL: Record<string, Partial<Record<Lang, string>>> = {
   SJTU: { cn: "上海交大", jp: "上海交通大学" },
-  EU: { cn: "欧盟" },
+  EU: { cn: "欧盟" }, TSMC: { cn: "台积电" },
   United: { cn: "美联航", jp: "ユナイテッド航空" },
   Tencent: { cn: "腾讯" }, Samsung: { cn: "三星" },
   Alibaba: { cn: "阿里巴巴" }, Tesla: { cn: "特斯拉" },
