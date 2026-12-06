@@ -41,6 +41,7 @@ const classify = (t: string): Cat => RULES.find(([, re]) => re.test(t))?.[0] ?? 
 // 主角：常见公司/机构，找不到就用来源网站
 const ENTITIES: [RegExp, string][] = [
   [/卡内基梅隆|カーネギーメロン|CMU/, "CMU"], [/ViewNeXt/, "ViewNeXt"], [/法国|フランス|France/, "France"],
+  [/沃尔玛|ウォルマート|Walmart/, "Walmart"],
   [/台积电|TSMC/, "TSMC"], [/\b1X\b/, "1X"],
   [/Cognition/, "Cognition"], [/高盛|Goldman/, "Goldman Sachs"], [/Black Forest|Flux/, "Black Forest Labs"], [/兵器工业|兵器工業|Norinco/, "Norinco"],
   [/Salesforce/, "Salesforce"], [/\bNSA\b/, "NSA"], [/Motional/, "Motional"],
@@ -71,7 +72,7 @@ const ENTITIES: [RegExp, string][] = [
 // 机构名按语言显示
 const LOCAL: Record<string, Partial<Record<Lang, string>>> = {
   SJTU: { cn: "上海交大", jp: "上海交通大学" },
-  EU: { cn: "欧盟" }, TSMC: { cn: "台积电" },
+  EU: { cn: "欧盟" }, TSMC: { cn: "台积电" }, Walmart: { cn: "沃尔玛", jp: "ウォルマート" },
   CMU: { cn: "卡内基梅隆", jp: "カーネギーメロン" }, France: { cn: "法国", jp: "フランス" },
   United: { cn: "美联航", jp: "ユナイテッド航空" },
   Tencent: { cn: "腾讯" }, Samsung: { cn: "三星" },
