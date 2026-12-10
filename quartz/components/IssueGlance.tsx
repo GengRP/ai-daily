@@ -41,7 +41,7 @@ const classify = (t: string): Cat => RULES.find(([, re]) => re.test(t))?.[0] ?? 
 // 主角：常见公司/机构，找不到就用来源网站
 const ENTITIES: [RegExp, string][] = [
   [/卡内基梅隆|カーネギーメロン|CMU/, "CMU"], [/ViewNeXt/, "ViewNeXt"], [/法国|フランス|France/, "France"],
-  [/沃尔玛|ウォルマート|Walmart/, "Walmart"], [/纽约市公立学校|ニューヨーク市の公立学校|New York City public schools/, "NYC schools"], [/科技从业者|テック業界で働く人|tech workers/, "Tech workers"], [/美国 11 月裁员|米国の11月の人員削減|US job cuts/, "US layoffs"], [/金融「最后一考」|金融の「最後の試験」|Finance "last exam"/, "Finance exam"], [/Unit 42|Palo Alto/, "Unit 42"], [/ChatGPT/, "ChatGPT"], [/普渡|Pudu/, "Pudu"],
+  [/沃尔玛|ウォルマート|Walmart/, "Walmart"], [/纽约市公立学校|ニューヨーク市の公立学校|New York City public schools/, "NYC schools"], [/科技从业者|テック業界で働く人|tech workers/, "Tech workers"], [/美国 11 月裁员|米国の11月の人員削減|US job cuts/, "US layoffs"], [/金融「最后一考」|金融の「最後の試験」|Finance "last exam"/, "Finance exam"], [/Unit 42|Palo Alto/, "Unit 42"], [/ChatGPT/, "ChatGPT"], [/普渡|Pudu/, "Pudu"], [/Claude Duet/, "Anthropic"], [/TRACE/, "US Congress"], [/极智嘉|Geekplus/, "Geekplus"],
   [/台积电|TSMC/, "TSMC"], [/\b1X\b/, "1X"],
   [/Cognition/, "Cognition"], [/高盛|Goldman/, "Goldman Sachs"], [/Black Forest|Flux/, "Black Forest Labs"], [/兵器工业|兵器工業|Norinco/, "Norinco"],
   [/Salesforce/, "Salesforce"], [/\bNSA\b/, "NSA"], [/Motional/, "Motional"],
