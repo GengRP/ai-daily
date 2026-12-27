@@ -40,6 +40,7 @@ const classify = (t: string): Cat => RULES.find(([, re]) => re.test(t))?.[0] ?? 
 
 // 主角：常见公司/机构，找不到就用来源网站
 const ENTITIES: [RegExp, string][] = [
+  [/新加坡|シンガポール|Singapore/, "Singapore"], [/Arnold Kling/, "Arnold Kling"],
   [/斯坦福|スタンフォード|Stanford/, "Stanford"], [/Canva/, "Canva"], [/日本首相|日本の首相|Japan.s prime minister|昭岛|昭島|Akishima/, "Japan"], [/奥兰多|オーランド|Orlando/, "Orlando Health"],
   [/待办应用 Things|ToDoアプリ Things|app Things/, "Things"], [/日本内阁|日本政府|Japan's cabinet/, "Japan"], [/印度|インド政府|India asks/, "India"],
   [/卡内基梅隆|カーネギーメロン|CMU/, "CMU"], [/ViewNeXt/, "ViewNeXt"], [/法国|フランス|France/, "France"],
@@ -87,7 +88,7 @@ const LOCAL: Record<string, Partial<Record<Lang, string>>> = {
   Pharma: { cn: "药企", jp: "製薬大手" }, Siemens: { cn: "西门子", jp: "シーメンス" },
   "Data centers": { cn: "数据中心", jp: "データセンター" },
   "X Square": { cn: "自变量" }, Korea: { cn: "韩国", jp: "韓国" },
-  Japan: { cn: "日本", jp: "日本" }, India: { cn: "印度", jp: "インド" },
+  Singapore: { cn: "新加坡", jp: "シンガポール" }, Japan: { cn: "日本", jp: "日本" }, India: { cn: "印度", jp: "インド" },
   Switzerland: { cn: "瑞士", jp: "スイス" },
   "Goldman Sachs": { cn: "高盛" }, Norinco: { cn: "兵器工业集团", jp: "中国兵器工業" },
 }
