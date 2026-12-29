@@ -40,7 +40,7 @@ const classify = (t: string): Cat => RULES.find(([, re]) => re.test(t))?.[0] ?? 
 
 // 主角：常见公司/机构，找不到就用来源网站
 const ENTITIES: [RegExp, string][] = [
-  [/SomebodyGPT/, "SomebodyGPT"], [/Kakao/, "Kakao"], [/Otter/, "Otter"], [/朗兰兹|ラングランズ|Langlands/, "Langlands"], [/Delhi High Court/, "India"],
+  [/SomebodyGPT/, "SomebodyGPT"], [/Kakao/, "Kakao"], [/Otter/, "Otter"], [/朗兰兹|ラングランズ|Langlands/, "Langlands"], [/Delhi High Court|デリー高裁/, "India"],
   [/新加坡|シンガポール|Singapore/, "Singapore"], [/Arnold Kling/, "Arnold Kling"],
   [/斯坦福|スタンフォード|Stanford/, "Stanford"], [/Canva/, "Canva"], [/日本首相|日本の首相|Japan.s prime minister|昭岛|昭島|Akishima/, "Japan"], [/奥兰多|オーランド|Orlando/, "Orlando Health"],
   [/待办应用 Things|ToDoアプリ Things|app Things/, "Things"], [/日本内阁|日本政府|Japan's cabinet/, "Japan"], [/印度|インド政府|India asks/, "India"],
