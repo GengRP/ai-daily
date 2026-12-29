@@ -30,17 +30,17 @@ const WEEKDAY: Record<Lang, string[]> = {
 // 分类：按标题关键词，从上往下第一个命中的算数
 const RULES: [Cat, RegExp][] = [
   ["robot", /【机器人】|【ロボット】|\[Robotics\]|机器人|ロボット|robot/i],
-  ["security", /设备检测|端末チェック|device check|隐私|审核员|プライバシー|レビュー担当|privacy|reviewers|入侵|泄露|漏洞|明文|未经授权|侵入|流出|平文|無断|弱点|breach|leak|plain text|without permission|weakness|vulnerab|hack/i],
-  ["law", /诉讼|起诉|法官|草案|欧盟|罚|监管|提訴|訴訟|規制|罰金|EU |sue|class action|judge|regulat|fine|crack down|收紧|制限/i],
-  ["research", /研究|论文|猜想|调查|論文|予想|調査|research|paper|conjecture|investigation|study/i],
+  ["security", /偷走|盗まれ|stolen|漏らす|leaked|设备检测|端末チェック|device check|隐私|审核员|プライバシー|レビュー担当|privacy|reviewers|入侵|泄露|漏洞|明文|未经授权|侵入|流出|平文|無断|弱点|breach|leak|plain text|without permission|weakness|vulnerab|hack/i],
+  ["law", /高等法院|高裁|High Court|诉讼|起诉|法官|草案|欧盟|罚|监管|提訴|訴訟|規制|罰金|EU |sue|class action|judge|regulat|fine|crack down|收紧|制限/i],
+  ["research", /证明|証明|proof|研究|论文|猜想|调查|論文|予想|調査|research|paper|conjecture|investigation|study/i],
   ["model", /模型|モデル|model|Gemini \d|Fable|Mythos|GPT-?\d|Llama|Muse/],
-  ["product", /アプリ|推出|上线|发布|应用|発表|提供開始|公開|launch|release|app|arrive/i],
+  ["product", /内测|テストを開始|starts testing|アプリ|推出|上线|发布|应用|発表|提供開始|公開|launch|release|app|arrive/i],
 ]
 const classify = (t: string): Cat => RULES.find(([, re]) => re.test(t))?.[0] ?? "other"
 
 // 主角：常见公司/机构，找不到就用来源网站
 const ENTITIES: [RegExp, string][] = [
-  [/SomebodyGPT/, "SomebodyGPT"],
+  [/SomebodyGPT/, "SomebodyGPT"], [/Kakao/, "Kakao"], [/Otter/, "Otter"], [/朗兰兹|ラングランズ|Langlands/, "Langlands"], [/Delhi High Court/, "India"],
   [/新加坡|シンガポール|Singapore/, "Singapore"], [/Arnold Kling/, "Arnold Kling"],
   [/斯坦福|スタンフォード|Stanford/, "Stanford"], [/Canva/, "Canva"], [/日本首相|日本の首相|Japan.s prime minister|昭岛|昭島|Akishima/, "Japan"], [/奥兰多|オーランド|Orlando/, "Orlando Health"],
   [/待办应用 Things|ToDoアプリ Things|app Things/, "Things"], [/日本内阁|日本政府|Japan's cabinet/, "Japan"], [/印度|インド政府|India asks/, "India"],
@@ -89,6 +89,7 @@ const LOCAL: Record<string, Partial<Record<Lang, string>>> = {
   Pharma: { cn: "药企", jp: "製薬大手" }, Siemens: { cn: "西门子", jp: "シーメンス" },
   "Data centers": { cn: "数据中心", jp: "データセンター" },
   "X Square": { cn: "自变量" }, Korea: { cn: "韩国", jp: "韓国" },
+  Langlands: { cn: "朗兰兹纲领", jp: "ラングランズ" },
   Singapore: { cn: "新加坡", jp: "シンガポール" }, Japan: { cn: "日本", jp: "日本" }, India: { cn: "印度", jp: "インド" },
   Switzerland: { cn: "瑞士", jp: "スイス" },
   "Goldman Sachs": { cn: "高盛" }, Norinco: { cn: "兵器工业集团", jp: "中国兵器工業" },
