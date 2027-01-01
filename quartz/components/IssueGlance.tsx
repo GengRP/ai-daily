@@ -30,16 +30,17 @@ const WEEKDAY: Record<Lang, string[]> = {
 // 分类：按标题关键词，从上往下第一个命中的算数
 const RULES: [Cat, RegExp][] = [
   ["robot", /【机器人】|【ロボット】|\[Robotics\]|机器人|ロボット|robot/i],
-  ["security", /上传本地|手元のコードを送信|uploads local|偷走|盗まれ|stolen|漏らす|leaked|设备检测|端末チェック|device check|隐私|审核员|プライバシー|レビュー担当|privacy|reviewers|入侵|泄露|漏洞|明文|未经授权|侵入|流出|平文|無断|弱点|breach|leak|plain text|without permission|weakness|vulnerab|hack/i],
-  ["law", /家长同意|保護者の同意|parental consent|新法|new .*laws|高等法院|高裁|High Court|诉讼|起诉|法官|草案|欧盟|罚|监管|提訴|訴訟|規制|罰金|EU |sue|class action|judge|regulat|fine|crack down|收紧|制限/i],
+  ["security", /恶意代码|悪意のあるコード|malicious code|上传本地|手元のコードを送信|uploads local|偷走|盗まれ|stolen|漏らす|leaked|设备检测|端末チェック|device check|隐私|审核员|プライバシー|レビュー担当|privacy|reviewers|入侵|泄露|漏洞|明文|未经授权|侵入|流出|平文|無断|弱点|breach|leak|plain text|without permission|weakness|vulnerab|hack/i],
+  ["law", /明尼苏达|ミネソタ|Minnesota|AI law|家长同意|保護者の同意|parental consent|新法|new .*laws|高等法院|高裁|High Court|诉讼|起诉|法官|草案|欧盟|罚|监管|提訴|訴訟|規制|罰金|EU |sue|class action|judge|regulat|fine|crack down|收紧|制限/i],
   ["research", /牛津|オックスフォード|Oxford|证明|証明|proof|研究|论文|猜想|调查|論文|予想|調査|research|paper|conjecture|investigation|study/i],
   ["model", /模型|モデル|model|Gemini \d|Fable|Mythos|GPT-?\d|Llama|Muse/],
-  ["product", /内测|テストを開始|starts testing|アプリ|推出|上线|发布|应用|発表|提供開始|公開|launch|release|app|arrive/i],
+  ["product", /关停的|終了した|shut down|内测|テストを開始|starts testing|アプリ|推出|上线|发布|应用|発表|提供開始|公開|launch|release|app|arrive/i],
 ]
 const classify = (t: string): Cat => RULES.find(([, re]) => re.test(t))?.[0] ?? "other"
 
 // 主角：常见公司/机构，找不到就用来源网站
 const ENTITIES: [RegExp, string][] = [
+  [/ProjectDiscovery/, "ProjectDiscovery"], [/明尼苏达|ミネソタ|Minnesota/, "Minnesota"], [/AI 法草案|AI法の草案|China publishes the draft/, "China"], [/TechCrunch/, "TechCrunch"],
   [/CarEdge|车行砍价|車の値段を交渉|haggles with car dealers/, "CarEdge"], [/River AI/, "River AI"], [/京东|JD\.com/, "JD.com"],
   [/加州|カリフォルニア|California/, "California"], [/牛津|オックスフォード|Oxford/, "Oxford"], [/国会研究处|議会調査局|Congress.s research service/, "US Congress"], [/SpaceX/, "SpaceX"],
   [/SomebodyGPT/, "SomebodyGPT"], [/Kakao/, "Kakao"], [/Otter/, "Otter"], [/朗兰兹|ラングランズ|Langlands/, "Langlands"], [/Delhi High Court|デリー高裁/, "India"],
@@ -91,7 +92,7 @@ const LOCAL: Record<string, Partial<Record<Lang, string>>> = {
   Pharma: { cn: "药企", jp: "製薬大手" }, Siemens: { cn: "西门子", jp: "シーメンス" },
   "Data centers": { cn: "数据中心", jp: "データセンター" },
   "X Square": { cn: "自变量" }, Korea: { cn: "韩国", jp: "韓国" },
-  "JD.com": { cn: "京东" },
+  "JD.com": { cn: "京东" }, Minnesota: { cn: "明尼苏达州", jp: "ミネソタ州" }, China: { cn: "中国", jp: "中国" },
   California: { cn: "加州", jp: "カリフォルニア" }, Oxford: { cn: "牛津大学", jp: "オックスフォード大" },
   Langlands: { cn: "朗兰兹纲领", jp: "ラングランズ" },
   Singapore: { cn: "新加坡", jp: "シンガポール" }, Japan: { cn: "日本", jp: "日本" }, India: { cn: "印度", jp: "インド" },
